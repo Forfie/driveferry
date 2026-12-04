@@ -1,0 +1,40 @@
+name: Build Windows exe
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: windows-latest
+    env:
+      PYTHONIOENCODING: utf-8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Read fixture images
+        run: python tests/test_fixtures.py
+      - name: Read fixtures as real physical disks
+        id: raw
+        continue-on-error: true
+        run: python tests/test_windows_raw.py
+      - name: List drives and open the window
+        continue-on-error: true
+        run: |
+          python run.py drives
+          python -c "from driveferry import gui; a = gui.App(); a.update(); print('window ok:', a.drive_box['values']); a.destroy()"
+      - name: Build exe
+        run: |
+          pip install pyinstaller
+          pyinstaller --noconfirm --onefile --windowed --uac-admin --name DriveFerry run.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: DriveFerry
+          path: dist/DriveFerry.exe
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "v1.0.${{ github.run_number }}" dist/DriveFerry.exe --title "DriveFerry 1.0.${{ github.run_number }}" --notes "Download DriveFerry.exe, plug in the Mac-formatted drive, run it and click Yes on the administrator prompt. Windows SmartScreen may warn because the exe is unsigned: click More info, then Run anyway."
