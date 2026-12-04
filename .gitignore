@@ -3,5 +3,4 @@ __pycache__/
 build/
 dist/
 *.spec
-DriveFerry.zip
 .DS_Store

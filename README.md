@@ -3,6 +3,19 @@
 Read Mac-formatted drives (HFS+ and APFS) on a Windows PC: browse them and copy
 files across. Read-only, pure Python standard library (no dependencies).
 
+## Download
+
+- **[DriveFerry.exe](https://github.com/Forfie/driveferry/releases/latest/download/DriveFerry.exe)** -
+  single file for Windows, nothing else to install. Run it and click Yes on the
+  administrator prompt. (It is unsigned, so SmartScreen may warn: *More info* then *Run anyway*.)
+- **[DriveFerry.zip](https://github.com/Forfie/driveferry/raw/main/DriveFerry.zip)** -
+  the same app as readable Python source with a double-click launcher
+  (offers to install Python if it is missing).
+
+Plug in the Mac drive first, and click **Cancel** if Windows offers to format it.
+
+## Details
+
 - **Users:** see [README.txt](README.txt). Double-click `Start DriveFerry.bat`.
 - **Send to someone:** share `DriveFerry.zip` (rebuild it with `python3 make_zip.py`).
 - **Standalone exe:** run `Build exe.bat` on a Windows PC, or push this folder to
